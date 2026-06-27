@@ -7,7 +7,6 @@ const {
 
 async function main() {
   const config = getGymConfig();
-
   console.log('========================================');
   console.log(`🏋️  歡迎來到 ${config.gymName}`);
   console.log(`👤 今日管理員：${config.adminName}`);

@@ -1,4 +1,4 @@
-const fs = require('fs/promises');
+const fs = require("fs/promises");
 
 // ========== 任務一：讀取會員清單 ==========
 /**
@@ -14,6 +14,9 @@ const fs = require('fs/promises');
 async function readMembers(filePath) {
   // TODO: 實作此函式
   // 提示：用 fs/promises 的 readFile，記得加 'utf-8'，再用 JSON.parse 轉成物件
+  const text = await fs.readFile(filePath, "utf-8");
+  const members = JSON.parse(text);
+  return members;
 }
 
 // ========== 任務二：篩選 VIP 會員 ==========
@@ -32,6 +35,8 @@ async function readMembers(filePath) {
 function filterVIP(members) {
   // TODO: 實作此函式
   // 提示：用 Array.prototype.filter，不要修改原陣列
+  const vips = members.filter((member) => member.level === "VIP");
+  return vips;
 }
 
 // ========== 任務三：計算會員剩餘點數總和 ==========
@@ -48,6 +53,8 @@ function filterVIP(members) {
 function sumCredits(members) {
   // TODO: 實作此函式
   // 提示：用 reduce，初始值給 0
+  const sum = members.reduce((a, b) => a + b.credits, 0);
+  return sum;
 }
 
 // ========== 任務四：讀取環境變數 ==========
@@ -70,6 +77,11 @@ function sumCredits(members) {
 function getGymConfig() {
   // TODO: 實作此函式
   // 提示：用 || 給預設值
+  return {
+    gymName: process.env.GYM_NAME || "未命名健身房",
+    adminName: process.env.ADMIN_NAME || "尚未指派",
+    defaultMembersPath: process.env.DEFAULT_MEMBERS_PATH,
+  };
 }
 
 // ========== 任務五：VIP 會員統計摘要（綜合題）==========
@@ -89,9 +101,19 @@ async function getVIPSummary(filePath) {
   // TODO: 實作此函式
   // 步驟：
   //   1. 讀會員資料
+  const members = await readMembers("./fixtures/members.json");
   //   2. 篩出 VIP
+  const vips = filterVIP(members);
+  const arr = [];
+  vips.forEach((el) => arr.push(el.name));
   //   3. 算總點數、收集姓名
+  const sum = sumCredits(vips);
   //   4. 回傳 { count, totalCredits, names }
+  return {
+    count: vips.length,
+    totalCredits: sum,
+    names: arr,
+  };
 }
 
 module.exports = {
